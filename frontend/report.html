@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="web_standard" name="shell-type" />
+    <title>WildTrack — Report Wildlife Sighting</title>
+    <script src="wildtrack.js"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        @layer base {
+
+            html,
+            body {
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                overscroll-behavior: none;
+            }
+
+            main>:first-child {
+                margin-top: 0 !important;
+            }
+
+            main>:last-child {
+                margin-bottom: 0 !important;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script
+        id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "secondary": "#006c48", "secondary-fixed": "#92f7c3", "surface-variant": "#d3e4fe", "surface-dim": "#cbdbf5", "on-error": "#ffffff", "on-tertiary-fixed": "#002113", "tertiary-fixed-dim": "#85d7ad", "inverse-surface": "#213145", "on-primary-fixed-variant": "#274e3d", "on-tertiary": "#ffffff", "on-secondary": "#ffffff", "on-tertiary-container": "#64b68e", "primary-fixed": "#c1ecd4", "surface": "#f8f9ff", "secondary-fixed-dim": "#75daa8", "surface-container-high": "#dce9ff", "tertiary-fixed": "#a0f4c8", "on-background": "#0b1c30", "tertiary": "#002d1c", "surface-container-low": "#eff4ff", "on-primary": "#ffffff", "inverse-on-surface": "#eaf1ff", "secondary-container": "#92f7c3", "primary-container": "#1b4332", "surface-tint": "#3f6653", "outline": "#717973", "primary": "#012d1d", "on-secondary-fixed-variant": "#005235", "on-surface": "#0b1c30", "on-secondary-fixed": "#002113", "on-tertiary-fixed-variant": "#005236", "surface-container": "#e5eeff", "tertiary-container": "#00452d", "inverse-primary": "#a5d0b9", "on-surface-variant": "#414844", "outline-variant": "#c1c8c2", "error": "#ba1a1a", "on-secondary-container": "#00734d", "background": "#f8f9ff", "surface-container-highest": "#d3e4fe", "primary-fixed-dim": "#a5d0b9", "on-primary-fixed": "#002114", "surface-container-lowest": "#ffffff", "on-primary-container": "#86af99", "error-container": "#ffdad6", "on-error-container": "#93000a", "surface-bright": "#f8f9ff" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "margin-mobile": "1rem", "space-md": "1rem", "space-lg": "1.5rem", "gutter-sm": "1rem", "space-xs": "0.25rem", "gutter": "1.5rem", "space-sm": "0.5rem", "margin": "2rem", "space-xl": "2.5rem" }, fontFamily: { "label-sm": ["Inter"], "headline-md": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "body-lg": ["Inter"], "body-sm": ["Inter"], "headline-sm": ["Plus Jakarta Sans"], "label-md": ["Inter"], "headline-xl-mobile": ["Plus Jakarta Sans"], "body-md": ["Inter"], "data-mono": ["Inter"] }, fontSize: { "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }], "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-xl": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }], "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }], "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }], "headline-xl-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }], "data-mono": ["13px", { "lineHeight": "18px", "letterSpacing": "-0.01em", "fontWeight": "500" }] } } } };</script>
+</head>
+
+<body class="bg-surface font-body-md text-on-surface antialiased min-h-screen">
+    <header
+        class="fixed top-0 left-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+        <div class="h-16 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between">
+            <a class="flex items-center gap-space-sm hover:opacity-90 transition-opacity" href="index.html"><img alt="WildTrack Logo" class="h-8 w-auto object-contain"
+                    src="https://lh3.googleusercontent.com/aida/ALJJyrCmcfQvMMMCbp-sh31skd_71tU4pKux5nAzdBFoEtp_PNycrleubH9HbvjHE5I4JVEJ0vcuB1YYqOYglpem4TAr7OO0expeR7ZpmBd0TKYKQTmrBxsEZ64HeNQWQ2oDttC1GR0C8L_Tz_7soFp9iTK_yxcIFtK0jnOu3Rx_gnqmypHp98gvKe3SpRN2-d2GQvoeVn4uEnaYXlZU4pxh0ztbTONcacm8ui0ZFuA7Aymgag" /><span
+                    class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight">WildTrack —
+                    Wildlife Sighting Record System</span></a>
+            <nav class="hidden md:flex items-center gap-space-md"
+                data-active-classes="bg-primary-container text-on-primary font-semibold rounded-lg px-space-sm py-1.5">
+                <a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface px-space-sm py-1.5 transition-colors"
+                    data-path="home" href="index.html">Home</a><a aria-current="page"
+                    class="transition-colors bg-primary-container text-on-primary font-semibold rounded-lg px-space-sm py-1.5"
+                    data-path="report-sighting" href="report.html">Report Sighting</a><a
+                    class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface px-space-sm py-1.5 transition-colors"
+                    data-path="search-records" href="search.html">Search Records</a></nav>
+            <div class="flex items-center gap-space-sm"><a
+                    class="inline-flex items-center justify-center font-label-md text-label-md px-3.5 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container hover:text-on-surface transition-colors shadow-[0_1px_3px_0_rgba(15,23,42,0.04)]"
+                    data-path="admin-login" href="admin.html">Admin Login</a>
+                <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span
+                        class="material-symbols-outlined text-on-primary text-[18px]">person</span></div>
+            </div>
+        </div>
+    </header>
+    <main class="w-full pt-16 bg-surface">
+        <div class="flex flex-col w-full">
+            <div class="w-full max-w-7xl mx-auto px-6 lg:px-12 py-8 md:py-12">
+                <!-- Breadcrumb & Context Navigation -->
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+                    <nav aria-label="Breadcrumb" class="flex items-center gap-2">
+                        <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1.5"
+                            href="index.html">
+                            <span class="material-symbols-outlined text-[16px] text-outline">database</span>
+                            Observations
+                        </a>
+                        <span class="material-symbols-outlined text-outline-variant text-[14px]">chevron_right</span>
+                        <span class="font-label-md text-label-md text-primary font-semibold">New Sighting Record</span>
+                    </nav>
+                    <div
+                        class="flex items-center gap-2 px-3 py-1 bg-surface-container-low rounded-full shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+                        <span class="inline-block w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+                        <span class="font-data-mono text-data-mono text-on-surface-variant">Field Protocol v2.4
+                            Active</span>
+                    </div>
+                </div>
+                <!-- Main Container & Layout -->
+                <div class="w-full max-w-[720px] mx-auto">
+                    <!-- Submission Card -->
+                    <div
+                        class="bg-surface-container-lowest rounded-xl shadow-[0_1px_3px_0_rgba(15,23,42,0.04),0_1px_2px_-1px_rgba(15,23,42,0.02)] p-6 md:p-10 relative overflow-hidden">
+                        <!-- Visual Accent Header Bar -->
+                        <div
+                            class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-primary via-secondary to-primary-container">
+                        </div>
+                        <!-- Form Card Header -->
+                        <div
+                            class="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-6 mb-8 bg-surface-container-low/50 -mx-6 -mt-6 p-6 md:-mx-10 md:-mt-10 md:p-8">
+                            <div>
+                                <div class="flex items-center gap-2 mb-1.5">
+                                    <span
+                                        class="material-symbols-outlined text-primary text-[24px]">assignment_add</span>
+                                    <h1 class="font-headline-lg text-headline-lg text-primary">Log a New Wildlife
+                                        Sighting</h1>
+                                </div>
+                                <p class="font-body-md text-body-md text-on-surface-variant">
+                                    Submit field observations for admin verification and scientific cataloging.
+                                </p>
+                            </div>
+                            <div
+                                class="self-start inline-flex items-center gap-1.5 px-3 py-1 bg-surface-container-lowest text-primary rounded-md shadow-sm">
+                                <span class="material-symbols-outlined text-[16px] text-secondary">verified_user</span>
+                                <span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Strict
+                                    Taxonomy</span>
+                            </div>
+                        </div>
+                        <form class="space-y-6" id="sightingForm" onsubmit="event.preventDefault(); submitForm();">
+                            <!-- 2-Column Fields Grid -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+                                <!-- Row 1: Observer Details -->
+                                <div class="flex flex-col gap-1.5">
+                                    <label
+                                        class="font-headline-sm text-headline-sm text-on-surface flex items-center justify-between"
+                                        for="observerName">
+                                        <span>Observer Name <span class="text-error">*</span></span>
+                                    </label>
+                                    <div class="relative">
+                                        <input
+                                            class="w-full h-11 px-3.5 bg-surface-container-lowest text-on-surface placeholder:text-outline-variant font-body-md text-body-md rounded-lg shadow-sm focus:outline-none focus:bg-surface-container-lowest transition-all"
+                                            id="observerName" name="observerName"
+                                            placeholder="e.g., Dr. Ananya Sharma / Ranger Rajesh" required=""
+                                            type="text" />
+                                    </div>
+                                    <span class="font-body-sm text-body-sm text-on-surface-variant">Credentialed
+                                        researcher or patrol ranger</span>
+                                </div>
+                                <div class="flex flex-col gap-1.5">
+                                    <label class="font-headline-sm text-headline-sm text-on-surface" for="observerRole">
+                                        Observer Role <span class="text-error">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <select
+                                            class="w-full h-11 px-3.5 pr-10 bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-lg shadow-sm appearance-none focus:outline-none focus:bg-surface-container-lowest transition-all"
+                                            id="observerRole" name="observerRole" required="">
+                                            <option disabled="" selected="" value="">Select verification role</option>
+                                            <option value="ranger">Ranger</option>
+                                            <option value="citizen">Citizen Researcher</option>
+                                            <option value="ecologist">Ecologist / Field Biologist</option>
+                                        </select>
+                                        <span
+                                            class="material-symbols-outlined absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-outline-variant text-[20px]">expand_more</span>
+                                    </div>
+                                    <span class="font-body-sm text-body-sm text-on-surface-variant">Defines audit
+                                        priority &amp; trust weight</span>
+                                </div>
+                                <!-- Row 2: Species & Classification -->
+                                <div class="flex flex-col gap-1.5">
+                                    <label class="font-headline-sm text-headline-sm text-on-surface" for="speciesName">
+                                        Species Name <span class="text-error">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <input
+                                            class="w-full h-11 px-3.5 bg-surface-container-lowest text-on-surface placeholder:text-outline-variant font-body-md text-body-md rounded-lg shadow-sm focus:outline-none transition-all"
+                                            id="speciesName" name="speciesName"
+                                            placeholder="e.g., Bengal Tiger (Panthera tigris)" required=""
+                                            type="text" />
+                                    </div>
+                                    <span class="font-body-sm text-body-sm text-on-surface-variant">Include vernacular
+                                        or binomial taxonomy</span>
+                                </div>
+                                <div class="flex flex-col gap-1.5">
+                                    <label class="font-headline-sm text-headline-sm text-on-surface" for="category">
+                                        Category <span class="text-error">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <select
+                                            class="w-full h-11 px-3.5 pr-10 bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-lg shadow-sm appearance-none focus:outline-none transition-all"
+                                            id="category" name="category" required="">
+                                            <option disabled="" selected="" value="">Select biological class</option>
+                                            <option value="mammal">Mammal</option>
+                                            <option value="bird">Bird</option>
+                                            <option value="reptile">Reptile</option>
+                                            <option value="amphibian">Amphibian</option>
+                                        </select>
+                                        <span
+                                            class="material-symbols-outlined absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-outline-variant text-[20px]">expand_more</span>
+                                    </div>
+                                    <span class="font-body-sm text-body-sm text-on-surface-variant">Primary taxonomic
+                                        class</span>
+                                </div>
+                                <!-- Row 3: IUCN Status & Quantity -->
+                                <div class="flex flex-col gap-1.5">
+                                    <label class="font-headline-sm text-headline-sm text-on-surface"
+                                        for="conservationStatus">
+                                        Conservation Status <span class="text-error">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <select
+                                            class="w-full h-11 px-3.5 pr-10 bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-lg shadow-sm appearance-none focus:outline-none transition-all"
+                                            id="conservationStatus" name="conservationStatus" required="">
+                                            <option disabled="" selected="" value="">Select IUCN red list designation
+                                            </option>
+                                            <option value="LC">Least Concern (LC)</option>
+                                            <option value="VU">Vulnerable (VU)</option>
+                                            <option value="EN">Endangered (EN)</option>
+                                            <option value="CR">Critically Endangered (CR)</option>
+                                        </select>
+                                        <span
+                                            class="material-symbols-outlined absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-outline-variant text-[20px]">expand_more</span>
+                                    </div>
+                                    <span class="font-body-sm text-body-sm text-on-surface-variant">IUCN Red List
+                                        assessment standard</span>
+                                </div>
+                                <div class="flex flex-col gap-1.5">
+                                    <label class="font-headline-sm text-headline-sm text-on-surface" for="animalCount">
+                                        Animal Count <span class="text-error">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <input
+                                            class="w-full h-11 px-3.5 bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-lg shadow-sm focus:outline-none transition-all"
+                                            id="animalCount" min="1" name="animalCount" required="" type="number"
+                                            value="1" />
+                                        <div
+                                            class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1 text-on-surface-variant pointer-events-none">
+                                            <span class="font-label-sm text-label-sm">specimens</span>
+                                        </div>
+                                    </div>
+                                    <span class="font-body-sm text-body-sm text-on-surface-variant">Confirmed distinct
+                                        individuals observed</span>
+                                </div>
+                                <!-- Row 4: Geospatial & Timestamp -->
+                                <div class="flex flex-col gap-1.5">
+                                    <label class="font-headline-sm text-headline-sm text-on-surface" for="forestZone">
+                                        Location / Forest Zone <span class="text-error">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <input
+                                            class="w-full h-11 pl-10 pr-3.5 bg-surface-container-lowest text-on-surface placeholder:text-outline-variant font-body-md text-body-md rounded-lg shadow-sm focus:outline-none transition-all"
+                                            id="forestZone" name="forestZone"
+                                            placeholder="e.g., Bandipur Zone A, Kanha Core" required="" type="text" />
+                                        <span
+                                            class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant text-[20px]">location_on</span>
+                                    </div>
+                                    <span class="font-body-sm text-body-sm text-on-surface-variant">Sector code, GPS
+                                        coordinates, or compartment</span>
+                                </div>
+                                <div class="flex flex-col gap-1.5">
+                                    <label class="font-headline-sm text-headline-sm text-on-surface" for="sightingDate">
+                                        Date of Sighting <span class="text-error">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <input
+                                            class="w-full h-11 pl-10 pr-3.5 bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-lg shadow-sm focus:outline-none transition-all"
+                                            id="sightingDate" name="sightingDate" required="" type="date" />
+                                        <span
+                                            class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant text-[20px]">calendar_month</span>
+                                    </div>
+                                    <span class="font-body-sm text-body-sm text-on-surface-variant">Observation
+                                        timestamp (local time)</span>
+                                </div>
+                            </div>
+                            <!-- Full-Width Observation Notes -->
+                            <div class="flex flex-col gap-1.5 pt-2">
+                                <div class="flex items-center justify-between">
+                                    <label class="font-headline-sm text-headline-sm text-on-surface"
+                                        for="observationNotes">
+                                        Observation Notes
+                                    </label>
+                                    <span class="font-data-mono text-data-mono text-outline" id="charCount">0 /
+                                        600</span>
+                                </div>
+                                <textarea
+                                    class="w-full p-3.5 bg-surface-container-lowest text-on-surface placeholder:text-outline-variant font-body-md text-body-md rounded-lg shadow-sm focus:outline-none resize-y transition-all"
+                                    id="observationNotes" maxlength="600" name="observationNotes"
+                                    oninput="updateCharCount(this)"
+                                    placeholder="Describe behavior, habitat context, physical condition, direction of movement, or immediate environmental threats..."
+                                    rows="4"></textarea>
+                                <span class="font-body-sm text-body-sm text-on-surface-variant">Include notable
+                                    behaviors (e.g. foraging, parental care, territorial vocalization).</span>
+                            </div>
+                            <!-- Evidence Attachment Zone -->
+                            <div class="flex flex-col gap-2 pt-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-headline-sm text-headline-sm text-on-surface">Attach Field
+                                        Evidence / Geotagged Photo</span>
+                                    <span
+                                        class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-low px-2 py-0.5 rounded">Optional</span>
+                                </div>
+                                <div class="group relative flex flex-col items-center justify-center p-6 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer text-center"
+                                    id="dropZone" onclick="document.getElementById('fileInput').click()">
+                                    <input accept="image/*,.raw,.mp4" class="hidden" id="fileInput" name="evidence"
+                                        onchange="handleFileSelected(this)" type="file" />
+                                    <div
+                                        class="w-12 h-12 mb-3 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary group-hover:scale-105 transition-transform shadow-sm">
+                                        <span class="material-symbols-outlined text-[24px]">cloud_upload</span>
+                                    </div>
+                                    <p class="font-body-md text-body-md text-on-surface font-medium">
+                                        <span class="text-primary underline underline-offset-2">Click to browse</span>
+                                        or drag raw field capture here
+                                    </p>
+                                    <p class="font-body-sm text-body-sm text-on-surface-variant mt-1" id="fileStatus">
+                                        Supports JPG, PNG, DNG RAW up to 25MB with embedded EXIF telemetry
+                                    </p>
+                                </div>
+                            </div>
+                            <!-- Audit Notice & Privacy Shield -->
+                            <div class="flex items-start gap-3 p-4 bg-surface-container-low/70 rounded-lg">
+                                <span
+                                    class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">verified</span>
+                                <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                                    <strong class="font-semibold text-on-surface">Data Integrity Notice:</strong>
+                                    Records undergo verification by the Field Station Admin before public ledger
+                                    inclusion. Sensitive coordinates of Endangered (EN) and Critically Endangered (CR)
+                                    specimens are automatically masked to safeguard against illegal tracking.
+                                </p>
+                            </div>
+                            <!-- Action Footer -->
+                            <div class="flex flex-col-reverse sm:flex-row items-center justify-between gap-4 pt-4">
+                                <button
+                                    class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container/30 font-headline-sm text-headline-sm transition-colors"
+                                    onclick="resetFormCustom()" type="button">
+                                    <span class="material-symbols-outlined text-[18px]">restart_alt</span>
+                                    Clear Form
+                                </button>
+                                <button
+                                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-headline-sm text-headline-sm tracking-tight shadow-md hover:shadow-lg transition-all active:scale-[0.99]"
+                                    type="submit">
+                                    <span class="material-symbols-outlined text-[20px]">task_alt</span>
+                                    Submit Sighting Record
+                                </button>
+                            </div>
+                        </form>
+                        <!-- Dynamic Success Toast Overlay -->
+                        <div class="hidden absolute inset-0 bg-surface-container-lowest/95 backdrop-blur-sm z-20 flex flex-col items-center justify-center p-8 text-center"
+                            id="toastSuccess">
+                            <div
+                                class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container mb-4 shadow-sm animate-bounce">
+                                <span class="material-symbols-outlined text-[36px]">check_circle</span>
+                            </div>
+                            <h2 class="font-headline-lg text-headline-lg text-primary mb-2">Observation Submitted
+                                Successfully</h2>
+                            <p class="font-body-md text-body-md text-on-surface-variant max-w-md mb-6">
+                                Record ID <span class="font-data-mono font-bold text-primary" id="submittedRecordId">#WT-8947</span> has
+                                entered the queue for taxonomic confirmation.
+                            </p>
+                            <div class="flex items-center gap-3 flex-wrap justify-center">
+                                <button
+                                    class="px-5 py-2.5 bg-primary text-on-primary font-headline-sm text-headline-sm rounded-lg hover:bg-primary-container transition-colors shadow-sm"
+                                    onclick="dismissToast()" type="button">
+                                    Log Another Observation
+                                </button>
+                                <a class="px-5 py-2.5 bg-surface-container-low text-on-surface font-headline-sm text-headline-sm rounded-lg hover:bg-surface-container transition-colors shadow-sm"
+                                    href="admin.html">
+                                    View Audit Queue
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Quick Tips Micro-Grid -->
+                    <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-4 bg-surface-container-lowest rounded-lg shadow-sm flex items-start gap-3">
+                            <div class="p-2 rounded bg-surface-container text-primary shrink-0">
+                                <span class="material-symbols-outlined text-[20px]">photo_camera</span>
+                            </div>
+                            <div>
+                                <h3 class="font-headline-sm text-headline-sm text-on-surface">Exif Preservation</h3>
+                                <p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Do not strip GPS
+                                    data or timestamp metadata before uploading.</p>
+                            </div>
+                        </div>
+                        <div class="p-4 bg-surface-container-lowest rounded-lg shadow-sm flex items-start gap-3">
+                            <div class="p-2 rounded bg-surface-container text-primary shrink-0">
+                                <span class="material-symbols-outlined text-[20px]">shield_with_heart</span>
+                            </div>
+                            <div>
+                                <h3 class="font-headline-sm text-headline-sm text-on-surface">Poaching Safezone</h3>
+                                <p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Vulnerable
+                                    coordinates are obfuscated on public scientific maps.</p>
+                            </div>
+                        </div>
+                        <div class="p-4 bg-surface-container-lowest rounded-lg shadow-sm flex items-start gap-3">
+                            <div class="p-2 rounded bg-surface-container text-primary shrink-0">
+                                <span class="material-symbols-outlined text-[20px]">approval</span>
+                            </div>
+                            <div>
+                                <h3 class="font-headline-sm text-headline-sm text-on-surface">24h Ranger Review</h3>
+                                <p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Senior biological
+                                    leads verify all entries within standard shift rotations.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script>
+            function updateCharCount(textarea) {
+                const counter = document.getElementById('charCount');
+                if (counter) {
+                    counter.textContent = `${textarea.value.length} / 600`;
+                }
+            }
+
+            function handleFileSelected(input) {
+                const statusText = document.getElementById('fileStatus');
+                if (input.files && input.files[0]) {
+                    const file = input.files[0];
+                    statusText.innerHTML = `<span class="font-semibold text-secondary">Attached: ${window.WildTrackStore ? window.WildTrackStore.escapeHTML(file.name) : file.name}</span> (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+                }
+            }
+
+            function resetFormCustom() {
+                const form = document.getElementById('sightingForm');
+                if (form) {
+                    form.reset();
+                    const dateInput = document.getElementById('sightingDate');
+                    if (dateInput) dateInput.value = new Date().toISOString().split('T')[0];
+                    const counter = document.getElementById('charCount');
+                    if (counter) counter.textContent = '0 / 600';
+                    const statusText = document.getElementById('fileStatus');
+                    if (statusText) statusText.textContent = 'Supports JPG, PNG, DNG RAW up to 25MB with embedded EXIF telemetry';
+                }
+            }
+
+            function submitForm() {
+                const fileInput = document.getElementById('fileInput');
+                const attachmentName = (fileInput && fileInput.files && fileInput.files[0]) ? fileInput.files[0].name : '';
+                const payload = {
+                    observerName: document.getElementById('observerName').value,
+                    observerRole: document.getElementById('observerRole').value,
+                    speciesName: document.getElementById('speciesName').value,
+                    category: document.getElementById('category').value,
+                    conservationStatus: document.getElementById('conservationStatus').value,
+                    animalCount: document.getElementById('animalCount').value,
+                    forestZone: document.getElementById('forestZone').value,
+                    sightingDate: document.getElementById('sightingDate').value,
+                    observationNotes: document.getElementById('observationNotes').value,
+                    attachmentName: attachmentName
+                };
+
+                if (window.WildTrackStore) {
+                    const saved = window.WildTrackStore.addPendingSighting(payload);
+                    const idEl = document.getElementById('submittedRecordId');
+                    if (idEl && saved) idEl.textContent = saved.id;
+                }
+
+                const toast = document.getElementById('toastSuccess');
+                if (toast) {
+                    toast.classList.remove('hidden');
+                }
+            }
+
+            function dismissToast() {
+                const toast = document.getElementById('toastSuccess');
+                if (toast) {
+                    toast.classList.add('hidden');
+                    resetFormCustom();
+                }
+            }
+
+            // Pre-fill today's date for field ranger convenience & enable drag/drop
+            document.addEventListener('DOMContentLoaded', () => {
+                const dateInput = document.getElementById('sightingDate');
+                if (dateInput && !dateInput.value) {
+                    const today = new Date().toISOString().split('T')[0];
+                    dateInput.value = today;
+                }
+
+                const dropZone = document.getElementById('dropZone');
+                const fileInput = document.getElementById('fileInput');
+                if (dropZone && fileInput) {
+                    dropZone.addEventListener('dragover', (e) => {
+                        e.preventDefault();
+                        dropZone.classList.add('bg-surface-container');
+                    });
+                    dropZone.addEventListener('dragleave', () => {
+                        dropZone.classList.remove('bg-surface-container');
+                    });
+                    dropZone.addEventListener('drop', (e) => {
+                        e.preventDefault();
+                        dropZone.classList.remove('bg-surface-container');
+                        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                            fileInput.files = e.dataTransfer.files;
+                            handleFileSelected(fileInput);
+                        }
+                    });
+                }
+            });
+        </script>
+    </main>
+    <footer class="w-full bg-surface-container-lowest shadow-[0_-1px_6px_rgba(0,0,0,0.02)] py-10">
+        <div
+            class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-space-md text-on-surface-variant font-body-sm text-body-sm">
+            <div class="flex items-center gap-space-sm"><span class="font-semibold text-primary">WildTrack Conservation
+                    OS</span><span>— Field Observation &amp; Taxon Verification Registry</span></div>
+            <div class="flex items-center gap-space-lg"><a class="hover:text-on-surface transition-colors"
+                    data-path="search-records" href="search.html">Database Archive</a><a
+                    class="hover:text-on-surface transition-colors" data-path="report-sighting" href="report.html">Observation
+                    Protocol</a><span class="text-outline-variant">© 2024 WildTrack Research Network</span></div>
+        </div>
+    </footer>
+</body>
+
+</html>

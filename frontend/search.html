@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="web_standard" name="shell-type" />
+    <title>WildTrack — Search &amp; Filter Wildlife Records</title>
+    <script src="wildtrack.js"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        @layer base {
+
+            html,
+            body {
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                overscroll-behavior: none;
+            }
+
+            main>:first-child {
+                margin-top: 0 !important;
+            }
+
+            main>:last-child {
+                margin-bottom: 0 !important;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script
+        id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "secondary": "#006c48", "secondary-fixed": "#92f7c3", "surface-variant": "#d3e4fe", "surface-dim": "#cbdbf5", "on-error": "#ffffff", "on-tertiary-fixed": "#002113", "tertiary-fixed-dim": "#85d7ad", "inverse-surface": "#213145", "on-primary-fixed-variant": "#274e3d", "on-tertiary": "#ffffff", "on-secondary": "#ffffff", "on-tertiary-container": "#64b68e", "primary-fixed": "#c1ecd4", "surface": "#f8f9ff", "secondary-fixed-dim": "#75daa8", "surface-container-high": "#dce9ff", "tertiary-fixed": "#a0f4c8", "on-background": "#0b1c30", "tertiary": "#002d1c", "surface-container-low": "#eff4ff", "on-primary": "#ffffff", "inverse-on-surface": "#eaf1ff", "secondary-container": "#92f7c3", "primary-container": "#1b4332", "surface-tint": "#3f6653", "outline": "#717973", "primary": "#012d1d", "on-secondary-fixed-variant": "#005235", "on-surface": "#0b1c30", "on-secondary-fixed": "#002113", "on-tertiary-fixed-variant": "#005236", "surface-container": "#e5eeff", "tertiary-container": "#00452d", "inverse-primary": "#a5d0b9", "on-surface-variant": "#414844", "outline-variant": "#c1c8c2", "error": "#ba1a1a", "on-secondary-container": "#00734d", "background": "#f8f9ff", "surface-container-highest": "#d3e4fe", "primary-fixed-dim": "#a5d0b9", "on-primary-fixed": "#002114", "surface-container-lowest": "#ffffff", "on-primary-container": "#86af99", "error-container": "#ffdad6", "on-error-container": "#93000a", "surface-bright": "#f8f9ff" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "margin-mobile": "1rem", "space-md": "1rem", "space-lg": "1.5rem", "gutter-sm": "1rem", "space-xs": "0.25rem", "gutter": "1.5rem", "space-sm": "0.5rem", "margin": "2rem", "space-xl": "2.5rem" }, fontFamily: { "label-sm": ["Inter"], "headline-md": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "body-lg": ["Inter"], "body-sm": ["Inter"], "headline-sm": ["Plus Jakarta Sans"], "label-md": ["Inter"], "headline-xl-mobile": ["Plus Jakarta Sans"], "body-md": ["Inter"], "data-mono": ["Inter"] }, fontSize: { "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }], "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-xl": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }], "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }], "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }], "headline-xl-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }], "data-mono": ["13px", { "lineHeight": "18px", "letterSpacing": "-0.01em", "fontWeight": "500" }] } } } };</script>
+</head>
+
+<body class="bg-surface font-body-md text-on-surface antialiased min-h-screen">
+    <header
+        class="fixed top-0 left-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+        <div class="h-16 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between">
+            <a class="flex items-center gap-space-sm hover:opacity-90 transition-opacity" href="index.html"><img
+                    alt="WildTrack Logo" class="h-8 w-auto object-contain"
+                    src="https://lh3.googleusercontent.com/aida/ALJJyrCmcfQvMMMCbp-sh31skd_71tU4pKux5nAzdBFoEtp_PNycrleubH9HbvjHE5I4JVEJ0vcuB1YYqOYglpem4TAr7OO0expeR7ZpmBd0TKYKQTmrBxsEZ64HeNQWQ2oDttC1GR0C8L_Tz_7soFp9iTK_yxcIFtK0jnOu3Rx_gnqmypHp98gvKe3SpRN2-d2GQvoeVn4uEnaYXlZU4pxh0ztbTONcacm8ui0ZFuA7Aymgag" /><span
+                    class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight">WildTrack —
+                    Wildlife Sighting Record System</span></a>
+            <nav class="hidden md:flex items-center gap-space-md"
+                data-active-classes="bg-primary-container text-on-primary font-semibold rounded-lg px-space-sm py-1.5">
+                <a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface px-space-sm py-1.5 transition-colors"
+                    data-path="home" href="index.html">Home</a><a
+                    class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface px-space-sm py-1.5 transition-colors"
+                    data-path="report-sighting" href="report.html">Report Sighting</a><a aria-current="page"
+                    class="font-body-md text-body-md bg-primary-container text-on-primary font-semibold rounded-lg px-space-sm py-1.5 transition-colors"
+                    data-path="search-records" href="search.html">Search Records</a>
+            </nav>
+            <div class="flex items-center gap-space-sm"><a
+                    class="inline-flex items-center justify-center font-label-md text-label-md px-3.5 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container hover:text-on-surface transition-colors shadow-[0_1px_3px_0_rgba(15,23,42,0.04)]"
+                    data-path="admin-login" href="admin.html">Admin Login</a>
+                <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span
+                        class="material-symbols-outlined text-on-primary text-[18px]">person</span></div>
+            </div>
+        </div>
+    </header>
+    <main class="w-full pt-16 bg-surface">
+        <div class="flex flex-col w-full">
+            <div class="w-full max-w-7xl mx-auto px-6 lg:px-12 py-8 flex flex-col gap-space-lg">
+                <!-- Section 1: Breadcrumbs & Header Strip -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+                    <div class="flex flex-col gap-space-xs">
+                        <nav class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md">
+                            <a class="hover:text-primary transition-colors" href="index.html">Observations</a>
+                            <span class="text-outline-variant font-data-mono">/</span>
+                            <a class="hover:text-primary transition-colors" href="search.html">Records Database</a>
+                            <span class="text-outline-variant font-data-mono">/</span>
+                            <span class="text-primary font-semibold">Search &amp; Filter</span>
+                        </nav>
+                        <h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight mt-1">
+                            Search &amp; Filter Wildlife Records
+                        </h1>
+                        <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+                            Query and inspect historical sighting data, GPS zone distributions, and conservation status
+                            logs across Indian biomes.
+                        </p>
+                    </div>
+                    <!-- Live Status Pill -->
+                    <div
+                        class="flex items-center self-start md:self-auto gap-2.5 px-3.5 py-2 rounded-full bg-surface-container-lowest shadow-[0_1px_3px_0_rgba(15,23,42,0.06)]">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span
+                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-secondary"></span>
+                        </span>
+                        <span class="font-label-sm text-label-sm text-on-surface font-semibold tracking-wide uppercase">
+                            Active Database: <span class="font-bold text-secondary" id="activeDbCount">148 Verified
+                                Records</span>
+                        </span>
+                    </div>
+                </div>
+                <!-- Section 2: Filter Control Card -->
+                <section
+                    class="w-full bg-surface-container-lowest rounded-xl shadow-[0_1px_3px_0_rgba(15,23,42,0.04)] p-space-lg flex flex-col gap-space-md">
+                    <!-- Top Row: Primary Search & Inline Dropdowns -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md items-center">
+                        <!-- Main Search Bar -->
+                        <div class="lg:col-span-5 relative">
+                            <span
+                                class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline-variant text-[20px]">
+                                search
+                            </span>
+                            <input
+                                class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-secondary/40 transition-all shadow-inner"
+                                id="searchInput" placeholder="Search by species name, binomial name, or forest zone..."
+                                type="text" value="" />
+                        </div>
+                        <!-- Filter 1: Category -->
+                        <div class="lg:col-span-2 relative">
+                            <label class="sr-only" for="filterCategory">Category</label>
+                            <div class="relative">
+                                <select
+                                    class="w-full appearance-none pl-3.5 pr-8 py-2.5 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-secondary/40 transition-all cursor-pointer"
+                                    id="filterCategory">
+                                    <option value="all">All Categories</option>
+                                    <option value="mammal">Mammal</option>
+                                    <option value="bird">Bird</option>
+                                    <option value="reptile">Reptile</option>
+                                    <option value="amphibian">Amphibian</option>
+                                </select>
+                                <span
+                                    class="material-symbols-outlined pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-outline-variant text-[18px]">
+                                    expand_more
+                                </span>
+                            </div>
+                        </div>
+                        <!-- Filter 2: Conservation Status -->
+                        <div class="lg:col-span-2 relative">
+                            <label class="sr-only" for="filterStatus">Conservation Status</label>
+                            <div class="relative">
+                                <select
+                                    class="w-full appearance-none pl-3.5 pr-8 py-2.5 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-secondary/40 transition-all cursor-pointer"
+                                    id="filterStatus">
+                                    <option value="all">All Statuses</option>
+                                    <option value="en">Endangered (EN)</option>
+                                    <option value="cr">Critically Endangered (CR)</option>
+                                    <option value="vu">Vulnerable (VU)</option>
+                                    <option value="lc">Least Concern (LC)</option>
+                                </select>
+                                <span
+                                    class="material-symbols-outlined pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-outline-variant text-[18px]">
+                                    expand_more
+                                </span>
+                            </div>
+                        </div>
+                        <!-- Filter 3: Location Zone -->
+                        <div class="lg:col-span-3 relative">
+                            <label class="sr-only" for="filterZone">Location Zone</label>
+                            <div class="relative">
+                                <select
+                                    class="w-full appearance-none pl-3.5 pr-8 py-2.5 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-secondary/40 transition-all cursor-pointer"
+                                    id="filterZone">
+                                    <option value="all">All Zones</option>
+                                    <option value="zone-a">Zone A — Kanha Core</option>
+                                    <option value="zone-b">Zone B — Tala &amp; Ranthambore</option>
+                                    <option value="zone-c">Zone C — Agumbe Rainforest</option>
+                                    <option value="zone-d">Zone D — Kaziranga &amp; Chambal</option>
+                                </select>
+                                <span
+                                    class="material-symbols-outlined pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-outline-variant text-[18px]">
+                                    expand_more
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Bottom Row: Timeframe Pills & Action Buttons -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md pt-space-xs">
+                        <!-- Quick timeframe pill tags -->
+                        <div class="flex flex-wrap items-center gap-1.5" id="timeframeContainer">
+                            <span
+                                class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mr-2">Timeframe:</span>
+                            <button
+                                class="timeframe-btn px-3 py-1 rounded-full font-label-md text-label-md transition-all bg-primary-container text-on-primary font-semibold shadow-sm"
+                                data-time="all" type="button">
+                                All Time
+                            </button>
+                            <button
+                                class="timeframe-btn px-3 py-1 rounded-full font-label-md text-label-md transition-all bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container"
+                                data-time="7d" type="button">
+                                Last 7 Days
+                            </button>
+                            <button
+                                class="timeframe-btn px-3 py-1 rounded-full font-label-md text-label-md transition-all bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container"
+                                data-time="30d" type="button">
+                                Last 30 Days
+                            </button>
+                            <button
+                                class="timeframe-btn px-3 py-1 rounded-full font-label-md text-label-md transition-all bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container"
+                                data-time="season" type="button">
+                                Current Season
+                            </button>
+                        </div>
+                        <!-- Action Buttons -->
+                        <div class="flex items-center gap-3 self-end sm:self-auto">
+                            <button
+                                class="px-3.5 py-2 font-label-md text-label-md text-on-surface-variant hover:text-error transition-colors flex items-center gap-1.5"
+                                id="resetFilterBtn" type="button">
+                                <span class="material-symbols-outlined text-[18px]">restart_alt</span>
+                                Reset Filters
+                            </button>
+                            <button
+                                class="px-4 py-2 rounded-lg bg-primary-container hover:bg-secondary text-on-primary font-label-md text-label-md font-semibold flex items-center gap-2 shadow-sm transition-all transform active:scale-95"
+                                id="applyFilterBtn" type="button">
+                                <span class="material-symbols-outlined text-[18px]">tune</span>
+                                Apply Filters
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                <!-- Section 3: Results Header Bar -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+                    <!-- Left side: counts & active tags -->
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <div class="flex items-center gap-2">
+                            <span class="font-headline-sm text-headline-sm text-on-surface"
+                                id="resultsSummaryTitle">Showing 8 Verified
+                                Records</span>
+                            <span
+                                class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm"
+                                id="resultsSummarySub">
+                                Filtered from 148 entries
+                            </span>
+                        </div>
+                        <!-- Active Filter Pills Strip -->
+                        <div class="flex flex-wrap items-center gap-1.5 ml-0 md:ml-3" id="activeFilterPills"></div>
+                    </div>
+                    <!-- Right side actions: Sort, Export, Print -->
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <!-- Sort Dropdown -->
+                        <div
+                            class="flex items-center gap-2 bg-surface-container-lowest px-3 py-1.5 rounded-lg shadow-sm">
+                            <span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Sort:</span>
+                            <select
+                                class="bg-transparent font-label-md text-label-md text-on-surface font-semibold focus:outline-none cursor-pointer pr-1"
+                                id="sortSelect">
+                                <option value="newest">Newest Sighting</option>
+                                <option value="oldest">Oldest Sighting</option>
+                                <option value="species">Species (A-Z)</option>
+                                <option value="zone">Zone Alpha</option>
+                            </select>
+                        </div>
+                        <!-- Secondary buttons -->
+                        <button
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md hover:bg-surface-container transition-all shadow-sm"
+                            id="exportCsvBtn" type="button">
+                            <span class="material-symbols-outlined text-[18px] text-secondary">download</span>
+                            Export CSV
+                        </button>
+                        <button
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md hover:bg-surface-container transition-all shadow-sm"
+                            onclick="window.print()" type="button">
+                            <span class="material-symbols-outlined text-[18px] text-on-surface-variant">print</span>
+                            Print Ledger
+                        </button>
+                    </div>
+                </div>
+                <!-- Section 4: Results Data Table Container -->
+                <div
+                    class="w-full bg-surface-container-lowest rounded-xl shadow-[0_1px_3px_0_rgba(15,23,42,0.04)] overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse" id="recordsTable">
+                            <thead>
+                                <tr
+                                    class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm tracking-wider uppercase border-b border-surface-container">
+                                    <th class="py-3.5 px-4 font-semibold" scope="col">Sighting ID</th>
+                                    <th class="py-3.5 px-4 font-semibold" scope="col">Species Name</th>
+                                    <th class="py-3.5 px-4 font-semibold" scope="col">Category</th>
+                                    <th class="py-3.5 px-4 font-semibold" scope="col">Conservation Status</th>
+                                    <th class="py-3.5 px-4 font-semibold" scope="col">Count</th>
+                                    <th class="py-3.5 px-4 font-semibold" scope="col">Location Zone</th>
+                                    <th class="py-3.5 px-4 font-semibold" scope="col">Observer Role</th>
+                                    <th class="py-3.5 px-4 font-semibold" scope="col">Date Spotted</th>
+                                    <th class="py-3.5 px-4 font-semibold text-right" scope="col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody
+                                class="divide-y divide-surface-container-low font-body-md text-body-md text-on-surface">
+                                <!-- Record 1: Bengal Tiger -->
+                                <tr class="hover:bg-surface-container-low/60 transition-colors group">
+                                    <td class="py-4 px-4 font-data-mono text-data-mono font-semibold text-secondary">
+                                        #WT-8942
+                                    </td>
+                                    <td class="py-4 px-4 min-w-[200px]">
+                                        <div class="flex items-center gap-3">
+                                            <div
+                                                class="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 bg-surface-container shadow-inner">
+                                                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                                    data-alt="Close-up documentary portrait of a majestic adult male Bengal Tiger with intense amber eyes resting in dense green sal forest canopy in Kanha National Park, natural soft sunlight filtering through jungle leaves, botanical documentary wildlife photograph."
+                                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHZNANtgnaPp5uzYJhG2HOgUsjMH_b7-9t9z7YkJPTGcm0tXXx3D3DpitY262Emr7jjz62BtIBzIhRjKUbRAL_l_0PPSM13350OZ5mutmGsk9iff_FYs4fRh0-45llgfFMp9r4sqygHP8kYT0GnDnGP3tFU4Nhud9rFJklkY1VM2fBBVzQKhqxizmDS-RxkvIF4pINhgUi8TUAM9thNHZ07hgYmksH5unyKMh8RTAM" />
+                                            </div>
+                                            <div class="flex flex-col min-w-0">
+                                                <span
+                                                    class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">Bengal
+                                                    Tiger</span>
+                                                <span
+                                                    class="font-body-sm text-body-sm italic text-on-surface-variant truncate">Panthera
+                                                    tigris</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <span
+                                            class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm font-medium">
+                                            Mammal
+                                        </span>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <span
+                                            class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                                            Endangered (EN)
+                                        </span>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap font-body-sm text-body-sm text-on-surface">
+                                        1 adult male
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <div
+                                            class="flex items-center gap-1.5 text-on-surface font-body-sm text-body-sm">
+                                            <span
+                                                class="material-symbols-outlined text-secondary text-[16px]">location_on</span>
+                                            <span>Zone A — Kanha Core</span>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <span
+                                            class="font-label-md text-label-md text-on-surface-variant font-medium">Ranger
+                                            Rajesh (Lead)</span>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <div class="flex flex-col">
+                                            <span class="font-body-sm text-body-sm text-on-surface">May 24, 2024</span>
+                                            <span class="font-label-sm text-label-sm text-outline font-data-mono">06:45
+                                                AM</span>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap text-right">
+                                        <button
+                                            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-secondary hover:bg-secondary-container/30 transition-colors font-label-md text-label-md font-semibold"
+                                            type="button">
+                                            <span class="material-symbols-outlined text-[16px]">visibility</span>
+                                            Details
+                                        </button>
+                                    </td>
+                                </tr>
+                                <!-- Record 2: Indian Leopard -->
+                                <tr class="hover:bg-surface-container-low/60 transition-colors group">
+                                    <td class="py-4 px-4 font-data-mono text-data-mono font-semibold text-secondary">
+                                        #WT-8939
+                                    </td>
+                                    <td class="py-4 px-4 min-w-[200px]">
+                                        <div class="flex items-center gap-3">
+                                            <div
+                                                class="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 bg-surface-container shadow-inner">
+                                                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                                    data-alt="Crisp profile wildlife photograph of an Indian leopard resting along a dry rocky riverbank in Tala zone, dappled evening golden hour light illuminating its patterned rosette coat, subtle riverbed sand and boulders background."
+                                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFTs0ev4ryL3WfV7iHnPF5AEGMi1ay5jy91T6qkL9uPRRMLoexFrVG7yrBu8eJdh2OvbfRLXtf_y9GzareFP1azYdW19Srh0s-15wVsVtyBwxD6cDL8kbJSSKuJQ2cvimAGanyfrfwkuKHcCAWYZxQNBgDPUoZymOT20kJmvyRmGodqbKwhqS2B1qd516goCk96f07KTdkbcbmWEq1Q5PHGASqNUhQ2DXbSzWOeuFY" />
+                                            </div>
+                                            <div class="flex flex-col min-w-0">
+                                                <span
+                                                    class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">Indian
+                                                    Leopard</span>
+                                                <span
+                                                    class="font-body-sm text-body-sm italic text-on-surface-variant truncate">Panthera
+                                                    pardus fusca</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <span
+                                            class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm font-medium">
+                                            Mammal
+                                        </span>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <span
+                                            class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-highest text-on-surface font-label-sm text-label-sm font-semibold">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                                            Vulnerable (VU)
+                                        </span>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap font-body-sm text-body-sm text-on-surface">
+                                        1 sub-adult
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <div
+                                            class="flex items-center gap-1.5 text-on-surface font-body-sm text-body-sm">
+                                            <span
+                                                class="material-symbols-outlined text-secondary text-[16px]">location_on</span>
+                                            <span>Zone B — Tala Riverbed</span>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <span
+                                            class="font-label-md text-label-md text-on-surface-variant font-medium">Dr.
+                                            Ananya Sharma</span>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <div class="flex flex-col">
+                                            <span class="font-body-sm text-body-sm text-on-surface">May 23, 2024</span>
+                                            <span class="font-label-sm text-label-sm text-outline font-data-mono">08:20
+                                                PM</span>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap text-right">
+                                        <button
+                                            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-secondary hover:bg-secondary-container/30 transition-colors font-label-md text-label-md font-semibold"
+                                            type="button">
+                                            <span class="material-symbols-outlined text-[16px]">visibility</span>
+                                            Details
+                                        </button>
+                                    </td>
+                                </tr>
+                                <!-- Record 3: Asian Elephant -->
+                                <tr class="hover:bg-surface-container-low/60 transition-colors group">
+                                    <td class="py-4 px-4 font-data-mono text-data-mono font-semibold text-secondary">
+                                        #WT-8935
+                                    </td>
+                                    <td class="py-4 px-4 min-w-[200px]">
+                                        <div class="flex items-center gap-3">
+                                            <div
+                                                class="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 bg-surface-container shadow-inner">
+                                                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                                    data-alt="Documentary herd photograph of wild Asian Elephants with large matriarch leading calves through tall elephant grass in Kaziranga marshlands, mist in the background, authentic conservation field research capture."
+                                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdg6wHnbKP7rtX-Q9tGzBDSBKDvbGuOYI4LZB9u18E6BiNTW7Rneg08PKnUndiIlPsg7qNZWQn-7f_rWV-DRW2lQhQ-AiFMZd7KBmRLfHMH_mgk63P2pAYZot2plV-2L71PAQW2QDBjlspsxBBLqHR0Wq0n8O2cbolHAN8_OOdfHpghS9CDKD916fYMnrDympABQD-wc5y4-tx2qdXTUekIq-09U5uR8jO0Xf9a2Cv" />
+                                            </div>
+                                            <div class="flex flex-col min-w-0">
+                                                <span
+                                                    class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">Asian
+                                                    Elephant</span>
+                                                <span
+                                                    class="font-body-sm text-body-sm italic text-on-surface-variant truncate">Elephas
+                                                    maximus</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <span
+                                            class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm font-medium">
+                                            Mammal
+                                        </span>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <span
+                                            class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                                            Endangered (EN)
+                                        </span>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap font-body-sm text-body-sm text-on-surface">
+                                        6 herd members
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <div
+                                            class="flex items-center gap-1.5 text-on-surface font-body-sm text-body-sm">
+                                            <span
+                                                class="material-symbols-outlined text-secondary text-[16px]">location_on</span>
+                                            <span>Zone D — Kaziranga Marsh</span>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <span
+                                            class="font-label-md text-label-md text-on-surface-variant font-medium">Patrol
+                                            Team 4</span>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <div class="flex flex-col">
+                                            <span class="font-body-sm text-body-sm text-on-surface">May 23, 2024</span>
+                                            <span class="font-label-sm text-label-sm text-outline font-data-mono">04:15
+                                                PM</span>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap text-right">
+                                        <button
+                                            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-secondary hover:bg-secondary-container/30 transition-colors font-label-md text-label-md font-semibold"
+                                            type="button">
+                                            <span class="material-symbols-outlined text-[16px]">visibility</span>
+                                            Details
+                                        </button>
+                                    </td>
+                                </tr>
+                                <!-- Record 4: Great Indian Hornbill -->
+                                <tr class="hover:bg-surface-container-low/60 transition-colors group">
+                                    <td class="py-4 px-4 font-data-mono text-data-mono font-semibold text-secondary">
+                                        #WT-8931
+                                    </td>
+                                    <td class="py-4 px-4 min-w-[200px]">
+                                        <div class="flex items-center gap-3">
+                                            <div
+                                                class="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 bg-surface-container shadow-inner">
+                                                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                                    data-alt="Great Indian Hornbill perched on a moss-covered high branch in Western Ghats evergreen rainforest, gigantic yellow casque beak visible in vivid contrast against lush deep green tropical foliage."
+                                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4zJHUg6bcWgXWkMGRmyUykyWfgpg3Qx7lzPMTqOzdCKiaY6yv-j7q2k9oDkoOMyBhlZgiDcRJz-ASrTPDefIhxXIsjmkOmrwnainyv27sDBGWfFO9Tf-8hjrbY27FOrG_IsRrKPJayjmlBcc96u_QMMHCyRyVaixkBNH4FFQC29OtdXgKEan1QAfWUtL6TxBB9mWaUuacMtanWngj5LSKXe9ARcNuIJzpo8crJjr1" />
+                                            </div>
+                                            <div class="flex flex-col min-w-0">
+                                                <span
+                                                    class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">Great
+                                                    Indian Hornbill</span>
+                                                <span
+                                                    class="font-body-sm text-body-sm italic text-on-surface-variant truncate">Buceros
+                                                    bicornis</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <span
+                                            class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary-fixed/50 text-secondary font-label-sm text-label-sm font-medium">
+                                            Bird
+                                        </span>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <span
+                                            class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-highest text-on-surface font-label-sm text-label-sm font-semibold">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                                            Vulnerable (VU)
+                                        </span>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap font-body-sm text-body-sm text-on-surface">
+                                        2 nesting pair
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <div
+                                            class="flex items-center gap-1.5 text-on-surface font-body-sm text-body-sm">
+                                            <span
+                                                class="material-symbols-outlined text-secondary text-[16px]">location_on</span>
+                                            <span>Zone A — Western Ghats</span>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <span
+                                            class="font-label-md text-label-md text-on-surface-variant font-medium">Dr.
+                                            Dev Mukherjee</span>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <div class="flex flex-col">
+                                            <span class="font-body-sm text-body-sm text-on-surface">May 22, 2024</span>
+                                            <span class="font-label-sm text-label-sm text-outline font-data-mono">07:10
+                                                AM</span>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap text-right">
+                                        <button
+                                            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-secondary hover:bg-secondary-container/30 transition-colors font-label-md text-label-md font-semibold"
+                                            type="button">
+                                            <span class="material-symbols-outlined text-[16px]">visibility</span>
+                                            Details
+                                        </button>
+                                    </td>
+                                </tr>
+                                <!-- Record 5: King Cobra -->
+                                <tr class="hover:bg-surface-container-low/60 transition-colors group">
+                                    <td class="py-4 px-4 font-data-mono text-data-mono font-semibold text-secondary">
+                                        #WT-8928
+                                    </td>
+                                    <td class="py-4 px-4 min-w-[200px]">
+                                        <div class="flex items-center gap-3">
+                                            <div
+                                                class="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 bg-surface-container shadow-inner">
+                                                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                                    data-alt="Detailed macro view of an impressive King Cobra gliding silently over damp rainforest floor in Agumbe Karnataka, chevron scales shimmering with tropical humidity, botanical research aesthetics."
+                                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwbp1SK-rDUPyLTtynSv0ZCR0tA5KnFy9K3CW3kOWSzVB68_vq6Nj-UDU1BMu6jUwwbJPt7ttgL_NujgeOW4udoa0eUKqnEGJgJX_Q_roIzU51pU7H-TxGkOJ2ppnKfVXK5671TYefC-01ztF5UDleeama06EbfcT9pr6grohglbP0YcX4OXiuzKIkpKuKrL60du09Syb-qTIyd_yqGLzkQBhogfMnNML35hnTT6mH" />
+                                            </div>
+                                            <div class="flex flex-col min-w-0">
+                                                <span
+                                                    class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">King
+                                                    Cobra</span>
+                                                <span
+                                                    class="font-body-sm text-body-sm italic text-on-surface-variant truncate">Ophiophagus
+                                                    hannah</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <span
+                                            class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-fixed/50 text-primary font-label-sm text-label-sm font-medium">
+                                            Reptile
+                                        </span>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <span
+                                            class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-highest text-on-surface font-label-sm text-label-sm font-semibold">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                                            Vulnerable (VU)
+                                        </span>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap font-body-sm text-body-sm text-on-surface">
+                                        1 adult (3.8m)
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <div
+                                            class="flex items-center gap-1.5 text-on-surface font-body-sm text-body-sm">
+                                            <span
+                                                class="material-symbols-outlined text-secondary text-[16px]">location_on</span>
+                                            <span>Zone C — Agumbe Rainforest</span>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <span
+                                            class="font-label-md text-label-md text-on-surface-variant font-medium">Ranger
+                                            S. Patil</span>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <div class="flex flex-col">
+                                            <span class="font-body-sm text-body-sm text-on-surface">May 21, 2024</span>
+                                            <span class="font-label-sm text-label-sm text-outline font-data-mono">11:30
+                                                AM</span>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap text-right">
+                                        <button
+                                            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-secondary hover:bg-secondary-container/30 transition-colors font-label-md text-label-md font-semibold"
+                                            type="button">
+                                            <span class="material-symbols-outlined text-[16px]">visibility</span>
+                                            Details
+                                        </button>
+                                    </td>
+                                </tr>
+                                <!-- Record 6: Indian Peafowl -->
+                                <tr class="hover:bg-surface-container-low/60 transition-colors group">
+                                    <td class="py-4 px-4 font-data-mono text-data-mono font-semibold text-secondary">
+                                        #WT-8924
+                                    </td>
+                                    <td class="py-4 px-4 min-w-[200px]">
+                                        <div class="flex items-center gap-3">
+                                            <div
+                                                class="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 bg-surface-container shadow-inner">
+                                                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                                    data-alt="Indian Peafowl with radiant iridescent sapphire neck plumage walking across arid grassland of Ranthambore with ancient fortress ruins blurred in the distance, crisp daylight photography."
+                                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4CpdA0oUb57DM4ZwcYOtv7r48T53QccVXsWeMgzpQSlUls81YiZYaDlPo5bbMSHIrLHbr_YXOmQvQPAuEFKZb137W6oviie9qSL8Y9LBQiQFih8drB4bdmiJfAygqTPyp6pN7j2hGSRu02OI_PBjK07XVNgTJZ8DWNqjUwiYZu_q4qgLPjqR1RxwW1_CuTpbnzvr-ZDryJWVCfRP9BvzhospQ1X4HTE4mlMTKFSbM" />
+                                            </div>
+                                            <div class="flex flex-col min-w-0">
+                                                <span
+                                                    class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">Indian
+                                                    Peafowl</span>
+                                                <span
+                                                    class="font-body-sm text-body-sm italic text-on-surface-variant truncate">Pavo
+                                                    cristatus</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <span
+                                            class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary-fixed/50 text-secondary font-label-sm text-label-sm font-medium">
+                                            Bird
+                                        </span>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <span
+                                            class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary-fixed text-primary font-label-sm text-label-sm font-semibold">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                                            Least Concern (LC)
+                                        </span>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap font-body-sm text-body-sm text-on-surface">
+                                        4 observed
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <div
+                                            class="flex items-center gap-1.5 text-on-surface font-body-sm text-body-sm">
+                                            <span
+                                                class="material-symbols-outlined text-secondary text-[16px]">location_on</span>
+                                            <span>Zone B — Ranthambore</span>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <span
+                                            class="font-label-md text-label-md text-on-surface-variant font-medium">Citizen
+                                            Contributor</span>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <div class="flex flex-col">
+                                            <span class="font-body-sm text-body-sm text-on-surface">May 20, 2024</span>
+                                            <span class="font-label-sm text-label-sm text-outline font-data-mono">05:40
+                                                PM</span>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap text-right">
+                                        <button
+                                            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-secondary hover:bg-secondary-container/30 transition-colors font-label-md text-label-md font-semibold"
+                                            type="button">
+                                            <span class="material-symbols-outlined text-[16px]">visibility</span>
+                                            Details
+                                        </button>
+                                    </td>
+                                </tr>
+                                <!-- Record 7: Gharial -->
+                                <tr class="hover:bg-surface-container-low/60 transition-colors group">
+                                    <td class="py-4 px-4 font-data-mono text-data-mono font-semibold text-secondary">
+                                        #WT-8919
+                                    </td>
+                                    <td class="py-4 px-4 min-w-[200px]">
+                                        <div class="flex items-center gap-3">
+                                            <div
+                                                class="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 bg-surface-container shadow-inner">
+                                                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                                    data-alt="Scientific photographic recording of a critically endangered Indian Gharial basking on a white sandbar along the clear flowing Chambal river, slender snout with sensory bulb clearly detailed."
+                                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAr2g-lbeDlPmM0BQN0BbrfLSj_Etv5FwQ4XJWsE365sG84UbxaRn_7U43xXdBBMbG75WWIE-_pbmYM_8cwIJeZ5EPal5RNeMPQIPqp703u7HMrHhV2WjWe8Ka7HnpH5vLe0Au3ZhvdLMoXuA8ndFwx9cH7vIHvEmJJfaY-XoUbCT6BX098VFf1qpOPFj_-027cpBSrTEIaG7ayMiECZk1r8VLXNSTPTKlvx7i6j5Eh" />
+                                            </div>
+                                            <div class="flex flex-col min-w-0">
+                                                <span
+                                                    class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">Gharial</span>
+                                                <span
+                                                    class="font-body-sm text-body-sm italic text-on-surface-variant truncate">Gavialis
+                                                    gangeticus</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <span
+                                            class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-fixed/50 text-primary font-label-sm text-label-sm font-medium">
+                                            Reptile
+                                        </span>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <span
+                                            class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span>
+                                            Critically Endangered (CR)
+                                        </span>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap font-body-sm text-body-sm text-on-surface">
+                                        3 basking
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <div
+                                            class="flex items-center gap-1.5 text-on-surface font-body-sm text-body-sm">
+                                            <span
+                                                class="material-symbols-outlined text-secondary text-[16px]">location_on</span>
+                                            <span>Zone D — Chambal River</span>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <span
+                                            class="font-label-md text-label-md text-on-surface-variant font-medium">Dr.
+                                            Ananya Sharma</span>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <div class="flex flex-col">
+                                            <span class="font-body-sm text-body-sm text-on-surface">May 19, 2024</span>
+                                            <span class="font-label-sm text-label-sm text-outline font-data-mono">09:15
+                                                AM</span>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap text-right">
+                                        <button
+                                            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-secondary hover:bg-secondary-container/30 transition-colors font-label-md text-label-md font-semibold"
+                                            type="button">
+                                            <span class="material-symbols-outlined text-[16px]">visibility</span>
+                                            Details
+                                        </button>
+                                    </td>
+                                </tr>
+                                <!-- Record 8: Blackbuck -->
+                                <tr class="hover:bg-surface-container-low/60 transition-colors group">
+                                    <td class="py-4 px-4 font-data-mono text-data-mono font-semibold text-secondary">
+                                        #WT-8914
+                                    </td>
+                                    <td class="py-4 px-4 min-w-[200px]">
+                                        <div class="flex items-center gap-3">
+                                            <div
+                                                class="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 bg-surface-container shadow-inner">
+                                                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                                    data-alt="Adult male Blackbuck with spiraling long horns standing vigilant in golden open savannah grassland of Central India, herd grazing quietly in distant background under late afternoon sky."
+                                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBByakloY8dbJxUckT29W3_NMYSWF9WfJAfAkdXSAHR0KGDJ6G-8e9eTzQOkjG0JQiUy0UXDg6b1xlsjrrooDIYp2Xrff0tdDtXe_bLzfHzIBMgICP4vZolSnARzQwHYcg_QcdQKZKh8yhD76mdTLVDQSAcEN_DIqDpLBNHmURbCHL974-seTMCvRM9peZ2vqg3HOAjmOzhQ7lG1Y1BFps7fp5JH13USMw_77YmnpBk" />
+                                            </div>
+                                            <div class="flex flex-col min-w-0">
+                                                <span
+                                                    class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">Blackbuck</span>
+                                                <span
+                                                    class="font-body-sm text-body-sm italic text-on-surface-variant truncate">Antilope
+                                                    cervicapra</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <span
+                                            class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm font-medium">
+                                            Mammal
+                                        </span>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <span
+                                            class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary-fixed text-primary font-label-sm text-label-sm font-semibold">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                                            Least Concern (LC)
+                                        </span>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap font-body-sm text-body-sm text-on-surface">
+                                        14 herd members
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <div
+                                            class="flex items-center gap-1.5 text-on-surface font-body-sm text-body-sm">
+                                            <span
+                                                class="material-symbols-outlined text-secondary text-[16px]">location_on</span>
+                                            <span>Zone B — Tala Grassland</span>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <span
+                                            class="font-label-md text-label-md text-on-surface-variant font-medium">Patrol
+                                            Team 2</span>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap">
+                                        <div class="flex flex-col">
+                                            <span class="font-body-sm text-body-sm text-on-surface">May 18, 2024</span>
+                                            <span class="font-label-sm text-label-sm text-outline font-data-mono">06:00
+                                                PM</span>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap text-right">
+                                        <button
+                                            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-secondary hover:bg-secondary-container/30 transition-colors font-label-md text-label-md font-semibold"
+                                            type="button">
+                                            <span class="material-symbols-outlined text-[16px]">visibility</span>
+                                            Details
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- No Results State -->
+                    <div class="hidden py-14 px-6 text-center" id="searchNoResults">
+                        <span class="material-symbols-outlined text-4xl text-on-surface-variant">search_off</span>
+                        <div class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-2">No matching
+                            wildlife records found</div>
+                        <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Adjust your species query,
+                            category, conservation status, or zone filters.</p>
+                    </div>
+                    <!-- Section 5: Pagination Controls & Ledger Meta -->
+                    <div
+                        class="px-6 py-4 bg-surface-container-lowest flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <span class="font-body-sm text-body-sm text-on-surface-variant" id="paginationSummary">
+                            Showing <span class="font-semibold text-on-surface">1–8</span> of <span
+                                class="font-semibold text-on-surface">8</span> filtered records (148 total in registry)
+                        </span>
+                        <div class="flex items-center gap-1.5">
+                            <a class="px-3 py-1.5 rounded-lg bg-secondary-fixed/50 hover:bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md font-semibold flex items-center gap-1.5 transition-colors mr-1"
+                                href="report.html">
+                                <span class="material-symbols-outlined text-[16px]">add_circle</span>
+                                Report Sighting
+                            </a>
+                            <!-- Previous Button -->
+                            <button
+                                class="px-3 py-1.5 rounded-lg bg-surface-container-low text-outline opacity-50 cursor-not-allowed font-label-md text-label-md flex items-center gap-1"
+                                disabled="" id="prevPageBtn" type="button">
+                                <span class="material-symbols-outlined text-[16px]">chevron_left</span>
+                                Previous
+                            </button>
+                            <!-- Page 1 (Active) -->
+                            <button
+                                class="w-8 h-8 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md font-semibold flex items-center justify-center shadow-sm"
+                                type="button">
+                                1
+                            </button>
+                            <!-- Next Button -->
+                            <button
+                                class="px-3 py-1.5 rounded-lg bg-surface-container-low text-outline opacity-50 cursor-not-allowed font-label-md text-label-md flex items-center gap-1"
+                                disabled="" id="nextPageBtn" type="button">
+                                Next
+                                <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Section 6: Contextual Ecosystem Summary Card Strip -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-space-md pt-2">
+                    <div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex items-start gap-3">
+                        <div
+                            class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-primary flex-shrink-0">
+                            <span class="material-symbols-outlined text-[22px]">verified</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Verification
+                                Protocol</span>
+                            <span class="font-headline-sm text-headline-sm text-on-surface">Dual-Observer Signoff</span>
+                            <p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                                Every record requires photographic telemetry and GPS tag match prior to ledger
+                                indexation.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex items-start gap-3">
+                        <div
+                            class="w-10 h-10 rounded-lg bg-secondary-fixed flex items-center justify-center text-secondary flex-shrink-0">
+                            <span class="material-symbols-outlined text-[22px]">map</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Spatial
+                                Coverage</span>
+                            <span class="font-headline-sm text-headline-sm text-on-surface">4 Protected Biomes</span>
+                            <p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                                Kanha Sal Forest, Tala Grasslands, Agumbe Rainforest, and Kaziranga Riverine Basins.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex items-start gap-3">
+                        <div
+                            class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary flex-shrink-0">
+                            <span class="material-symbols-outlined text-[22px]">sync_saved_locally</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Ledger
+                                Sync</span>
+                            <span class="font-headline-sm text-headline-sm text-on-surface">Zero-Loss Offline
+                                Cache</span>
+                            <p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                                Patrol radios update records automatically as teams reconnect with base relay towers.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Sighting Details Modal -->
+            <div aria-labelledby="modalSpeciesTitle" aria-modal="true"
+                class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/40 backdrop-blur-sm p-4"
+                id="sightingDetailModal" role="dialog">
+                <div class="bg-surface-container-lowest rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden">
+                    <div class="px-6 py-4 bg-surface-container-low flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <span class="font-data-mono text-data-mono font-bold text-secondary"
+                                id="modalRecordId">#WT-8942</span>
+                            <span
+                                class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold">
+                                <span class="material-symbols-outlined text-[13px]">check_circle</span>
+                                Verified
+                            </span>
+                        </div>
+                        <button aria-label="Close modal"
+                            class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"
+                            id="closeModalBtn" type="button">
+                            <span class="material-symbols-outlined text-[20px]">close</span>
+                        </button>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-xl overflow-hidden bg-surface-container flex-shrink-0">
+                                <img alt="" class="w-full h-full object-cover" id="modalImage" src="" />
+                            </div>
+                            <div>
+                                <h3 class="font-headline-lg text-headline-lg text-on-surface" id="modalSpeciesTitle">
+                                    Bengal Tiger</h3>
+                                <p class="font-body-md text-body-md italic text-on-surface-variant"
+                                    id="modalScientific">Panthera tigris</p>
+                            </div>
+                        </div>
+                        <div
+                            class="grid grid-cols-2 gap-3 p-4 rounded-xl bg-surface-container-low/70 font-body-sm text-body-sm">
+                            <div><span
+                                    class="text-on-surface-variant block font-label-sm text-label-sm uppercase">Category</span><span
+                                    class="font-semibold text-on-surface" id="modalCategory">Mammal</span></div>
+                            <div><span class="text-on-surface-variant block font-label-sm text-label-sm uppercase">IUCN
+                                    Status</span><span class="font-semibold text-on-surface" id="modalStatus">Endangered
+                                    (EN)</span></div>
+                            <div><span
+                                    class="text-on-surface-variant block font-label-sm text-label-sm uppercase">Count</span><span
+                                    class="font-semibold text-on-surface" id="modalCount">1 adult male</span></div>
+                            <div><span
+                                    class="text-on-surface-variant block font-label-sm text-label-sm uppercase">Location
+                                    Zone</span><span class="font-semibold text-on-surface" id="modalZone">Zone A — Kanha
+                                    Core</span></div>
+                            <div><span
+                                    class="text-on-surface-variant block font-label-sm text-label-sm uppercase">Observer</span><span
+                                    class="font-semibold text-on-surface" id="modalObserver">Ranger Rajesh (Lead)</span>
+                            </div>
+                            <div><span
+                                    class="text-on-surface-variant block font-label-sm text-label-sm uppercase">Logged
+                                    Date</span><span class="font-semibold text-on-surface" id="modalDate">May 24, 2024 ·
+                                    06:45 AM</span></div>
+                        </div>
+                        <div>
+                            <span class="font-label-sm text-label-sm uppercase text-on-surface-variant block mb-1">Field
+                                Observation Notes</span>
+                            <p class="font-body-md text-body-md text-on-surface" id="modalNotes">Verified by station
+                                lead and archived in the WildTrack observation ledger.</p>
+                        </div>
+                    </div>
+                    <div class="px-6 py-4 bg-surface-container-low/50 flex items-center justify-end gap-2.5">
+                        <a class="px-4 py-2 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-md text-label-md transition-colors shadow-sm"
+                            href="report.html">Log New Sighting</a>
+                        <button
+                            class="px-4 py-2 rounded-lg bg-primary-container text-on-primary hover:bg-primary font-label-md text-label-md font-semibold transition-colors"
+                            id="modalDoneBtn" type="button">Close</button>
+                    </div>
+                </div>
+            </div>
+            <script>
+                (function () {
+                    const store = window.WildTrackStore;
+                    const tbody = document.querySelector('#recordsTable tbody');
+                    const approvedRecords = store ? store.getApprovedRecords() : [];
+
+                    if (tbody && approvedRecords.length > 0 && store) {
+                        approvedRecords.slice().reverse().forEach(rec => {
+                            const statusMeta = store.STATUS_MAP[rec.status] || store.STATUS_MAP.VU;
+                            const tr = document.createElement('tr');
+                            tr.className = 'hover:bg-surface-container-low/60 transition-colors group';
+                            tr.setAttribute('data-notes', rec.notes || '');
+                            tr.innerHTML = `
+                                <td class="py-4 px-4 font-data-mono text-data-mono font-semibold text-secondary">${store.escapeHTML(rec.id)}</td>
+                                <td class="py-4 px-4 min-w-[200px]">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 bg-surface-container shadow-inner">
+                                            <img alt="${store.escapeHTML(rec.speciesName)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="${store.DEFAULT_THUMBNAIL}" />
+                                        </div>
+                                        <div class="flex flex-col min-w-0">
+                                            <span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">${store.escapeHTML(rec.speciesName)}</span>
+                                            <span class="font-body-sm text-body-sm italic text-on-surface-variant truncate">${store.escapeHTML(rec.scientificName)}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-4 whitespace-nowrap">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm font-medium">${store.escapeHTML(rec.category)}</span>
+                                </td>
+                                <td class="py-4 px-4 whitespace-nowrap">
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full ${statusMeta.badgeClass} font-label-sm text-label-sm font-semibold">
+                                        <span class="w-1.5 h-1.5 rounded-full ${statusMeta.dotClass}"></span>
+                                        ${store.escapeHTML(statusMeta.label)}
+                                    </span>
+                                </td>
+                                <td class="py-4 px-4 whitespace-nowrap font-body-sm text-body-sm text-on-surface">${store.escapeHTML(rec.count)}</td>
+                                <td class="py-4 px-4 whitespace-nowrap">
+                                    <div class="flex items-center gap-1.5 text-on-surface font-body-sm text-body-sm">
+                                        <span class="material-symbols-outlined text-secondary text-[16px]">location_on</span>
+                                        <span>${store.escapeHTML(rec.zone)}</span>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-4 whitespace-nowrap">
+                                    <span class="font-label-md text-label-md text-on-surface-variant font-medium">${store.escapeHTML(rec.observerName)} (${store.escapeHTML(rec.observerRole)})</span>
+                                </td>
+                                <td class="py-4 px-4 whitespace-nowrap">
+                                    <div class="flex flex-col">
+                                        <span class="font-body-sm text-body-sm text-on-surface">${store.escapeHTML(rec.displayDate)}</span>
+                                        <span class="font-label-sm text-label-sm text-outline font-data-mono">${store.escapeHTML(rec.displayTime || 'Verified')}</span>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-4 whitespace-nowrap text-right">
+                                    <button class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-secondary hover:bg-secondary-container/30 transition-colors font-label-md text-label-md font-semibold" type="button">
+                                        <span class="material-symbols-outlined text-[16px]">visibility</span>
+                                        Details
+                                    </button>
+                                </td>
+                            `;
+                            tbody.insertBefore(tr, tbody.firstChild);
+                        });
+                    }
+
+                    const totalRegistry = 148 + approvedRecords.length;
+                    const activeDbCount = document.getElementById('activeDbCount');
+                    if (activeDbCount) activeDbCount.textContent = `${totalRegistry} Verified Records`;
+
+                    const searchInput = document.getElementById('searchInput');
+                    const filterCategory = document.getElementById('filterCategory');
+                    const filterStatus = document.getElementById('filterStatus');
+                    const filterZone = document.getElementById('filterZone');
+                    const sortSelect = document.getElementById('sortSelect');
+                    const applyBtn = document.getElementById('applyFilterBtn');
+                    const resetBtn = document.getElementById('resetFilterBtn');
+                    const exportBtn = document.getElementById('exportCsvBtn');
+                    const pills = document.querySelectorAll('.timeframe-btn');
+                    const activePillsContainer = document.getElementById('activeFilterPills');
+                    const noResults = document.getElementById('searchNoResults');
+                    const summaryTitle = document.getElementById('resultsSummaryTitle');
+                    const summarySub = document.getElementById('resultsSummarySub');
+                    const paginationSummary = document.getElementById('paginationSummary');
+
+                    let activeTimeframe = 'all';
+
+                    function getRowMeta(row, index) {
+                        const cells = row.querySelectorAll('td');
+                        const id = (cells[0]?.textContent || '').trim();
+                        const speciesTitle = (cells[1]?.querySelector('.font-headline-sm')?.textContent || '').replace(/\s+/g, ' ').trim();
+                        const scientific = (cells[1]?.querySelector('.italic')?.textContent || '').replace(/\s+/g, ' ').trim();
+                        const imgSrc = cells[1]?.querySelector('img')?.getAttribute('src') || '';
+                        const category = (cells[2]?.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
+                        const statusText = (cells[3]?.textContent || '').replace(/\s+/g, ' ').trim();
+                        const statusMatch = statusText.match(/\((EN|CR|VU|LC)\)/i);
+                        const statusCode = statusMatch ? statusMatch[1].toLowerCase() : 'vu';
+                        const count = (cells[4]?.textContent || '').replace(/\s+/g, ' ').trim();
+                        const zone = (cells[5]?.textContent || '').replace(/location_on/g, '').replace(/\s+/g, ' ').trim();
+                        const zoneLower = zone.toLowerCase();
+                        let zoneSlug = 'other';
+                        if (zoneLower.includes('zone a')) zoneSlug = 'zone-a';
+                        else if (zoneLower.includes('zone b')) zoneSlug = 'zone-b';
+                        else if (zoneLower.includes('zone c')) zoneSlug = 'zone-c';
+                        else if (zoneLower.includes('zone d')) zoneSlug = 'zone-d';
+                        const observer = (cells[6]?.textContent || '').replace(/\s+/g, ' ').trim();
+                        const dateStr = (cells[7]?.querySelector('span')?.textContent || '').replace(/\s+/g, ' ').trim();
+                        const fullDate = (cells[7]?.textContent || '').replace(/\s+/g, ' ').trim();
+                        const parsedDate = Date.parse(dateStr) || (Date.now() - index * 86400000);
+                        const notes = row.getAttribute('data-notes') || `Verified telemetry capture in ${zone}. Logged by ${observer} under WildTrack Field Protocol v2.4.`;
+
+                        return {
+                            row,
+                            index,
+                            id,
+                            speciesTitle,
+                            scientific,
+                            imgSrc,
+                            category,
+                            categoryDisplay: (cells[2]?.textContent || '').replace(/\s+/g, ' ').trim(),
+                            statusText,
+                            statusCode,
+                            count,
+                            zone,
+                            zoneSlug,
+                            observer,
+                            fullDate,
+                            parsedDate,
+                            notes,
+                            searchText: `${id} ${speciesTitle} ${scientific} ${category} ${statusText} ${zone} ${observer}`.toLowerCase()
+                        };
+                    }
+
+                    const allRowsMeta = Array.from(tbody.querySelectorAll('tr')).map((row, idx) => getRowMeta(row, idx));
+
+                    function renderActivePills() {
+                        if (!activePillsContainer) return;
+                        const chips = [];
+                        if (searchInput.value.trim()) {
+                            chips.push({ label: `Query: "${searchInput.value.trim()}"`, clear: () => { searchInput.value = ''; } });
+                        }
+                        if (filterCategory.value !== 'all') {
+                            chips.push({ label: `Category: ${filterCategory.options[filterCategory.selectedIndex].text}`, clear: () => { filterCategory.value = 'all'; } });
+                        }
+                        if (filterStatus.value !== 'all') {
+                            chips.push({ label: `Status: ${filterStatus.options[filterStatus.selectedIndex].text}`, clear: () => { filterStatus.value = 'all'; } });
+                        }
+                        if (filterZone.value !== 'all') {
+                            chips.push({ label: `Zone: ${filterZone.options[filterZone.selectedIndex].text}`, clear: () => { filterZone.value = 'all'; } });
+                        }
+                        if (activeTimeframe !== 'all') {
+                            const activeBtn = Array.from(pills).find(p => p.getAttribute('data-time') === activeTimeframe);
+                            chips.push({ label: `Timeframe: ${activeBtn ? activeBtn.textContent.trim() : activeTimeframe}`, clear: () => { pills[0].click(); } });
+                        }
+
+                        activePillsContainer.innerHTML = '';
+                        chips.forEach(chip => {
+                            const span = document.createElement('span');
+                            span.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-lowest text-primary font-label-sm text-label-sm shadow-sm';
+                            span.textContent = chip.label;
+                            const btn = document.createElement('button');
+                            btn.type = 'button';
+                            btn.className = 'hover:text-error ml-0.5 flex items-center';
+                            btn.setAttribute('aria-label', `Remove ${chip.label}`);
+                            btn.innerHTML = '<span class="material-symbols-outlined text-[14px]">close</span>';
+                            btn.addEventListener('click', () => {
+                                chip.clear();
+                                applyFiltersAndSort();
+                            });
+                            span.appendChild(btn);
+                            activePillsContainer.appendChild(span);
+                        });
+                    }
+
+                    function applyFiltersAndSort() {
+                        const query = (searchInput.value || '').trim().toLowerCase();
+                        const catVal = filterCategory.value;
+                        const statusVal = filterStatus.value;
+                        const zoneVal = filterZone.value;
+                        const sortVal = sortSelect ? sortSelect.value : 'newest';
+
+                        const sorted = allRowsMeta.slice().sort((a, b) => {
+                            if (sortVal === 'oldest') return a.parsedDate - b.parsedDate;
+                            if (sortVal === 'species') return a.speciesTitle.localeCompare(b.speciesTitle);
+                            if (sortVal === 'zone') return a.zone.localeCompare(b.zone);
+                            return b.parsedDate - a.parsedDate || a.index - b.index;
+                        });
+
+                        let visibleCount = 0;
+                        const maxTimestamp = Math.max(...allRowsMeta.map(m => m.parsedDate));
+
+                        sorted.forEach(meta => {
+                            tbody.appendChild(meta.row);
+                            const matchesQuery = !query || meta.searchText.includes(query);
+                            const matchesCat = catVal === 'all' || meta.category === catVal;
+                            const matchesStatus = statusVal === 'all' || meta.statusCode === statusVal;
+                            const matchesZone = zoneVal === 'all' || meta.zoneSlug === zoneVal;
+                            let matchesTime = true;
+                            if (activeTimeframe === '7d') {
+                                matchesTime = (maxTimestamp - meta.parsedDate) <= 7 * 86400000;
+                            } else if (activeTimeframe === '30d') {
+                                matchesTime = (maxTimestamp - meta.parsedDate) <= 30 * 86400000;
+                            }
+
+                            if (matchesQuery && matchesCat && matchesStatus && matchesZone && matchesTime) {
+                                meta.row.style.display = '';
+                                visibleCount++;
+                            } else {
+                                meta.row.style.display = 'none';
+                            }
+                        });
+
+                        if (noResults) {
+                            noResults.classList.toggle('hidden', visibleCount > 0);
+                        }
+                        if (summaryTitle) {
+                            summaryTitle.textContent = `Showing ${visibleCount} Verified ${visibleCount === 1 ? 'Record' : 'Records'}`;
+                        }
+                        if (summarySub) {
+                            summarySub.textContent = `Filtered from ${totalRegistry} entries`;
+                        }
+                        if (paginationSummary) {
+                            const rangeText = visibleCount === 0 ? '0' : `1–${visibleCount}`;
+                            paginationSummary.innerHTML = `Showing <span class="font-semibold text-on-surface">${rangeText}</span> of <span class="font-semibold text-on-surface">${visibleCount}</span> filtered records (${totalRegistry} total in registry)`;
+                        }
+                        renderActivePills();
+                    }
+
+                    // Modal logic
+                    const modal = document.getElementById('sightingDetailModal');
+                    const closeModalBtn = document.getElementById('closeModalBtn');
+                    const modalDoneBtn = document.getElementById('modalDoneBtn');
+
+                    function openDetailsModal(meta) {
+                        if (!modal) return;
+                        document.getElementById('modalRecordId').textContent = meta.id;
+                        document.getElementById('modalSpeciesTitle').textContent = meta.speciesTitle;
+                        document.getElementById('modalScientific').textContent = meta.scientific;
+                        document.getElementById('modalImage').src = meta.imgSrc;
+                        document.getElementById('modalImage').alt = meta.speciesTitle;
+                        document.getElementById('modalCategory').textContent = meta.categoryDisplay;
+                        document.getElementById('modalStatus').textContent = meta.statusText;
+                        document.getElementById('modalCount').textContent = meta.count;
+                        document.getElementById('modalZone').textContent = meta.zone;
+                        document.getElementById('modalObserver').textContent = meta.observer;
+                        document.getElementById('modalDate').textContent = meta.fullDate;
+                        document.getElementById('modalNotes').textContent = meta.notes;
+                        modal.classList.remove('hidden');
+                        modal.classList.add('flex');
+                    }
+
+                    function closeDetailsModal() {
+                        if (!modal) return;
+                        modal.classList.add('hidden');
+                        modal.classList.remove('flex');
+                    }
+
+                    allRowsMeta.forEach(meta => {
+                        const detailsBtn = meta.row.querySelector('td:last-child button');
+                        if (detailsBtn) {
+                            detailsBtn.addEventListener('click', () => openDetailsModal(meta));
+                        }
+                    });
+
+                    if (closeModalBtn) closeModalBtn.addEventListener('click', closeDetailsModal);
+                    if (modalDoneBtn) modalDoneBtn.addEventListener('click', closeDetailsModal);
+                    if (modal) {
+                        modal.addEventListener('click', (e) => {
+                            if (e.target === modal) closeDetailsModal();
+                        });
+                    }
+                    document.addEventListener('keydown', (e) => {
+                        if (e.key === 'Escape') closeDetailsModal();
+                    });
+
+                    // Timeframe pill toggle
+                    pills.forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            activeTimeframe = btn.getAttribute('data-time') || 'all';
+                            pills.forEach(p => {
+                                p.classList.remove('bg-primary-container', 'text-on-primary', 'font-semibold', 'shadow-sm');
+                                p.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+                            });
+                            btn.classList.add('bg-primary-container', 'text-on-primary', 'font-semibold', 'shadow-sm');
+                            btn.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+                            applyFiltersAndSort();
+                        });
+                    });
+
+                    if (searchInput) searchInput.addEventListener('input', applyFiltersAndSort);
+                    if (filterCategory) filterCategory.addEventListener('change', applyFiltersAndSort);
+                    if (filterStatus) filterStatus.addEventListener('change', applyFiltersAndSort);
+                    if (filterZone) filterZone.addEventListener('change', applyFiltersAndSort);
+                    if (sortSelect) sortSelect.addEventListener('change', applyFiltersAndSort);
+                    if (applyBtn) applyBtn.addEventListener('click', applyFiltersAndSort);
+
+                    if (resetBtn) {
+                        resetBtn.addEventListener('click', () => {
+                            searchInput.value = '';
+                            filterCategory.selectedIndex = 0;
+                            filterStatus.selectedIndex = 0;
+                            filterZone.selectedIndex = 0;
+                            if (sortSelect) sortSelect.selectedIndex = 0;
+                            pills[0].click();
+                        });
+                    }
+
+                    if (exportBtn && store) {
+                        exportBtn.addEventListener('click', () => {
+                            const visibleRows = allRowsMeta
+                                .filter(m => m.row.style.display !== 'none')
+                                .map(m => [m.id, m.speciesTitle, m.scientific, m.categoryDisplay, m.statusText, m.count, m.zone, m.observer, m.fullDate]);
+                            store.downloadCSV(
+                                'wildtrack-search-records.csv',
+                                ['Sighting ID', 'Species', 'Scientific Name', 'Category', 'IUCN Status', 'Count', 'Location Zone', 'Observer', 'Date Spotted'],
+                                visibleRows
+                            );
+                            store.showToast(`Exported ${visibleRows.length} matching records to CSV.`);
+                        });
+                    }
+
+                    applyFiltersAndSort();
+                })();
+            </script>
+        </div>
+    </main>
+    <footer class="w-full bg-surface-container-lowest shadow-[0_-1px_6px_rgba(0,0,0,0.02)] py-10">
+        <div
+            class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-space-md text-on-surface-variant font-body-sm text-body-sm">
+            <div class="flex items-center gap-space-sm"><span class="font-semibold text-primary">WildTrack Conservation
+                    OS</span><span>— Field Observation &amp; Taxon Verification Registry</span></div>
+            <div class="flex items-center gap-space-lg"><a class="hover:text-on-surface transition-colors"
+                    data-path="search-records" href="search.html">Database Archive</a><a
+                    class="hover:text-on-surface transition-colors" data-path="report-sighting"
+                    href="report.html">Observation
+                    Protocol</a><span class="text-outline-variant">© 2024 WildTrack Research Network</span></div>
+        </div>
+    </footer>
+</body>
+
+</html>
